@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Helper | เครื่องคำนวณเงินออม</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-card">
+
+    <header class="app-header">
+      <span class="eyebrow">Financial Helper</span>
+      <h1>เครื่องคำนวณเงินออม</h1>
+      <p class="subtitle">กรอกรายได้และเป้าหมาย เดี๋ยวเราคำนวณให้ว่าต้องออมวันละเท่าไหร่</p>
+    </header>
+
+    <form id="savingsForm" class="form-grid">
+
+      <div class="field">
+        <label for="income">รายได้ต่อเดือน (บาท)</label>
+        <input type="number" id="income" placeholder="เช่น 15000" min="0" required>
+      </div>
+
+      <div class="field">
+        <label for="goalAmount">เป้าหมายเงินออม (บาท)</label>
+        <input type="number" id="goalAmount" placeholder="เช่น 6000" min="0" required>
+      </div>
+
+      <div class="field">
+        <label for="period">ระยะเวลาที่ต้องการออม</label>
+        <select id="period">
+          <option value="30">1 เดือน (30 วัน)</option>
+          <option value="90">3 เดือน (90 วัน)</option>
+          <option value="180">6 เดือน (180 วัน)</option>
+          <option value="365">1 ปี (365 วัน)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="goalName">ชื่อเป้าหมาย (ไม่บังคับ)</label>
+        <input type="text" id="goalName" placeholder="เช่น ทริปเที่ยวเชียงใหม่">
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="calcBtn" class="btn btn-primary">คำนวณ</button>
+        <button type="button" id="saveBtn" class="btn btn-secondary">บันทึก</button>
+      </div>
+
+    </form>
+
+    <section id="resultBox" class="result-box result-hidden">
+      <p class="result-label" id="resultLabel">ผลลัพธ์</p>
+      <p class="result-main" id="resultMain">-</p>
+      <p class="result-detail" id="resultDetail"></p>
+    </section>
+
+    <section class="history-section">
+      <div class="history-header">
+        <h2>ประวัติที่บันทึกไว้</h2>
+        <button type="button" id="clearBtn" class="btn btn-ghost">ล้างประวัติ</button>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty" id="historyEmpty">ยังไม่มีข้อมูลที่บันทึกไว้</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
