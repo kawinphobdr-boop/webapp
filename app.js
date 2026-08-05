@@ -1,3 +1,10 @@
+const SUPABASE_URL = "https://dlnrhowujroqvtbcuvyg.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_BF9gHFrjv4HOTswAuyMYjw_p2rE345A";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 // ===================================================
 // Financial Helper — app.js
 // ระบบคำนวณเงินออมต่อวัน + จำแนกระดับความยาก + บันทึก/โหลดด้วย localStorage
@@ -100,7 +107,7 @@ function showResult({ status, label, main, detail }) {
 }
 
 // ---------- บันทึกผลลัพธ์ล่าสุดลง localStorage ----------
-function saveResult() {
+async function saveResult() {
   if (!lastResult) {
     showResult({
       status: "danger",
@@ -111,27 +118,44 @@ function saveResult() {
     return;
   }
 
-  const history = loadHistory();
-  history.unshift(lastResult); // เพิ่มรายการล่าสุดไว้บนสุด
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  const { error } = await supabaseClient
+  .from("financial_history")
+  .insert([{
+    goal_name: lastResult.goalName,
+    income: lastResult.income,
+    goal_amount: lastResult.goalAmount,
+    days: lastResult.days,
+    per_day: Number(lastResult.perDay),
+    status: lastResult.status
+  }]);
 
-  renderHistory();
+if (error) {
+  console.error(error);
+  return;
+}
+
+alert("บันทึกสำเร็จ");
+renderHistory();
 }
 
 // ---------- โหลดประวัติทั้งหมดจาก localStorage ----------
-function loadHistory() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) return [];
-  try {
-    return JSON.parse(raw);
-  } catch (err) {
+async function loadHistory() {
+  const { data, error } = await supabaseClient
+    .from("financial_history")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
     return [];
   }
+
+  return data;
 }
 
 // ---------- แสดงรายการประวัติบนหน้าเว็บ ----------
-function renderHistory() {
-  const history = loadHistory();
+async function renderHistory() {
+  const history = await loadHistory();
 
   // ล้างรายการเก่าออกก่อน (ยกเว้นข้อความ "ยังไม่มีข้อมูล")
   historyList.querySelectorAll(".history-item").forEach((el) => el.remove());
