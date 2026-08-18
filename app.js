@@ -1,16 +1,16 @@
-const SUPABASE_URL = "https://dlnrhowujroqvtbcuvyg.supabase.co/rest/v1/";
-const SUPABASE_KEY = "sb_publishable_BF9gHFrjv4HOTswAuyMYjw_p2rE345A";
-
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
 // ===================================================
 // Financial Helper — app.js
 // ระบบคำนวณเงินออมต่อวัน + จำแนกระดับความยาก + บันทึก/โหลดด้วย localStorage
 // ===================================================
 
 // ---------- ตัวแปรอ้างอิงถึง element ต่าง ๆ บนหน้าเว็บ ----------
+const SUPABASE_URL = "https://dlnrhowujroqvtbcuvyg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_BF9gHFrjv4HOTswAuyMYjw_p2rE345A";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 const incomeInput = document.getElementById("income");
 const goalAmountInput = document.getElementById("goalAmount");
 const periodSelect = document.getElementById("period");
@@ -135,7 +135,7 @@ if (error) {
 }
 
 alert("บันทึกสำเร็จ");
-renderHistory();
+await renderHistory();
 }
 
 // ---------- โหลดประวัติทั้งหมดจาก localStorage ----------
@@ -152,7 +152,6 @@ async function loadHistory() {
 
   return data;
 }
-
 // ---------- แสดงรายการประวัติบนหน้าเว็บ ----------
 async function renderHistory() {
   const history = await loadHistory();
